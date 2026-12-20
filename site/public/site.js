@@ -79,7 +79,9 @@ if (diagram) {
 
   function renderDiagram() {
     const current = currentScale();
-    diagram.style.width = (current * naturalWidth) + "px";
+    diagram.style.width = scale === null
+      ? "min(100%, " + naturalWidth + "px)"
+      : (current * naturalWidth) + "px";
     scaleOutput.value = Math.round(current * 100) + "%";
     zoomOut.disabled = current <= fitScale();
     zoomIn.disabled = current >= maxScale;
@@ -97,7 +99,7 @@ if (diagram) {
     if (action === "fit") scale = null;
     if (action === "actual") scale = 1;
     if (action === "in") scale = Math.min(maxScale, before * 1.4);
-    if (action === "out") scale = Math.max(fitScale(), before / 1.4);
+    if (action === "out") scale = before / 1.4 <= fitScale() ? null : before / 1.4;
     renderDiagram();
 
     const ratio = currentScale() / before;
@@ -105,7 +107,7 @@ if (diagram) {
     viewport.scrollTop = top * ratio;
   });
 
-  window.addEventListener("resize", renderDiagram);
+  new ResizeObserver(() => requestAnimationFrame(renderDiagram)).observe(viewport);
   renderDiagram();
 
   // Leave touch scrolling and source links to the browser.
