@@ -6,7 +6,9 @@ Blindspot is a local, MIT-licensed toolkit for single-label image and text class
 
 [Run the demo](#run-the-demo) · [See the benchmark](#waterbirds-benchmark) · [Use your predictions](#use-your-predictions) · [Read the study](research/report.md)
 
-![Blindspot synthetic demo showing the audit overview, a confirmed failure slice, a misclassified input, and the CSV labeling queue](assets/demo/blindspot-demo.gif)
+**[Watch the narrated walkthrough (0:58)](assets/demo/blindspot-walkthrough.mp4)** · [Silent preview](assets/demo/blindspot-demo.gif)
+
+[![Watch the Blindspot demo showing the audit dashboard and the cursor pointing at overall accuracy](assets/demo/blindspot-walkthrough.png)](assets/demo/blindspot-walkthrough.mp4)
 
 In the demo, a stripe classifier scores **92.25% overall accuracy**, with **62 mistakes in a 137-frame slice associated with backlighting**. Open that group, inspect one of its mistakes, and export the next 16 examples to label.
 
