@@ -1,4 +1,4 @@
-import { cp, mkdir, readdir } from "node:fs/promises";
+import { cp, mkdir, readdir, readFile, writeFile } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
 
@@ -10,6 +10,12 @@ const dashboard = join(repo, "src", "blindspot", "ui");
 
 await mkdir(media, { recursive: true });
 await cp(join(site, "public"), destination, { recursive: true });
+
+const [html, diagram] = await Promise.all([
+  readFile(join(site, "public", "index.html"), "utf8"),
+  readFile(join(site, "architecture", "blindspot.svg"), "utf8"),
+]);
+await writeFile(join(destination, "index.html"), html.replace("<!-- blindspot-architecture -->", () => diagram));
 
 const fonts = await readdir(join(dashboard, "assets"));
 const font = fonts.find((file) => /^public-sans-latin-wght-normal-.+\.woff2$/.test(file));

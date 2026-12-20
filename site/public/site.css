@@ -142,12 +142,19 @@ h3 { font-size: 20px; line-height: 1.2; letter-spacing: -.035em; font-weight: 76
 
 .architecture { padding-block: 76px; }
 .architecture-heading { display: flex; justify-content: space-between; gap: 14px; align-items: flex-end; }
-.pipeline { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 22px; list-style: none; padding: 0; }
-.pipeline li { position: relative; padding: 17px 18px; background: var(--soft); border: 1px solid #d5e0d4; border-radius: 10px; }
-.pipeline li:not(:last-child)::after { position: absolute; top: 50%; left: calc(100% + 3px); color: var(--green); content: "→"; transform: translateY(-50%); font-weight: 750; }
-.component { display: block; font-size: 12px; color: var(--green); font-weight: 730; }
-.pipeline strong { display: block; margin-top: 6px; font-size: 18px; letter-spacing: -.035em; }
-.pipeline p { margin-top: 5px; color: var(--muted); font-size: 14px; }
+.diagram { background: #fafbf8; border: 1px solid #c4d2c8; border-radius: var(--radius); }
+.diagram-tools:not([hidden]) { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; padding: 8px 10px; border-bottom: 1px solid #c4d2c8; }
+.diagram-tools button { min-width: 44px; min-height: 44px; padding-inline: 10px; border: 1px solid #a5b8ac; border-radius: 6px; background: #fff; color: var(--green); font: inherit; font-size: 14px; font-weight: 700; cursor: pointer; }
+.diagram-tools button:hover:not(:disabled) { background: var(--soft); }
+.diagram-tools button:disabled { opacity: .5; cursor: default; }
+.diagram-tools output { margin-inline-start: auto; padding-inline: 4px; color: var(--muted); font-size: 13px; font-variant-numeric: tabular-nums; }
+.diagram-viewport { max-height: min(72svh, 740px); overflow: auto; border-radius: inherit; cursor: grab; }
+.diagram-viewport.is-dragging { cursor: grabbing; user-select: none; }
+.diagram-viewport svg { display: block; height: auto; margin-inline: auto; }
+.diagram-viewport svg[style] { max-width: none !important; }
+.diagram-viewport svg a { cursor: pointer; }
+.diagram-viewport svg a:hover > g > :is(rect, path, polygon),
+.diagram-viewport svg a:focus-visible > g > :is(rect, path, polygon) { filter: drop-shadow(0 0 2px #173e31); }
 .architecture-footer { margin-top: 15px; }
 
 .getting-started { background: #edf0e7; border-block: 1px solid #d9e3d7; }
@@ -198,9 +205,6 @@ h3 { font-size: 20px; line-height: 1.2; letter-spacing: -.035em; font-weight: 76
   .chart { margin-top: 2px; }
   .architecture { padding-block: 46px; }
   .architecture-heading { flex-direction: column; align-items: flex-start; }
-  .pipeline { grid-template-columns: minmax(0, 1fr); gap: 19px; }
-  .pipeline li { padding: 12px; }
-  .pipeline li:not(:last-child)::after { top: calc(100% + 1px); left: 50%; transform: translateX(-50%); content: "↓"; }
 }
 @media (max-width: 385px) {
   .actions { gap: 7px; }

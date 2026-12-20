@@ -1,0 +1,16 @@
+{
+  "securityLevel": "loose",
+  "htmlLabels": false,
+  "deterministicIds": true,
+  "deterministicIDSeed": "blindspot",
+  "theme": "base",
+  "themeVariables": {
+    "fontFamily": "Arial, sans-serif",
+    "fontSize": "16px",
+    "clusterBkg": "#f1f4ed",
+    "clusterBorder": "#a5b8ac",
+    "edgeLabelBackground": "#fafbf8",
+    "lineColor": "#52645b",
+    "textColor": "#1a342e"
+  }
+}

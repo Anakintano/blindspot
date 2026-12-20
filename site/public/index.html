@@ -135,16 +135,22 @@
       <div class="section-head architecture-heading">
         <div>
           <h2 id="architecture-title">Inside Blindspot</h2>
-          <p>The Python audit engine powers the SDK, CLI, and local dashboard.</p>
+          <p>Select a module to open its source. Scroll or drag the diagram to explore.</p>
         </div>
         <a class="button secondary" href="https://gitdiagram.com/amohash/blindspot">Explore on GitDiagram <span aria-hidden="true">↗</span></a>
       </div>
-      <ol class="pipeline" aria-label="Data flow through Blindspot">
-        <li><span class="component">Model inputs</span><strong>Predictions</strong><p>Embeddings, logits or probabilities, and labels.</p></li>
-        <li><span class="component">Python SDK</span><strong>Audit engine</strong><p>Slice discovery, independent tests, and sample selection.</p></li>
-        <li><span class="component">FastAPI + React</span><strong>Local dashboard</strong><p>Review evidence, inspect samples, and compare two runs.</p></li>
-        <li><span class="component">Exports</span><strong>Review files</strong><p>Labeling queues and shareable reports.</p></li>
-      </ol>
+      <div class="diagram">
+        <div class="diagram-tools" id="diagram-tools" role="group" aria-label="Diagram zoom" hidden>
+          <button type="button" data-diagram-zoom="out" aria-label="Zoom out" aria-controls="diagram-viewport">−</button>
+          <button type="button" data-diagram-zoom="in" aria-label="Zoom in" aria-controls="diagram-viewport">+</button>
+          <button type="button" data-diagram-zoom="actual" aria-label="Actual size" aria-controls="diagram-viewport">100%</button>
+          <button type="button" data-diagram-zoom="fit" aria-label="Fit to width" aria-controls="diagram-viewport">Fit width</button>
+          <output id="diagram-scale" aria-label="Current zoom"></output>
+        </div>
+        <div class="diagram-viewport" id="diagram-viewport" role="region" aria-label="Scrollable Blindspot architecture diagram" tabindex="0">
+          <!-- blindspot-architecture -->
+        </div>
+      </div>
       <p class="architecture-footer"><a class="text-link" href="https://github.com/amohash/blindspot/blob/main/docs/architecture.md">Architecture notes <span aria-hidden="true">↗</span></a></p>
     </section>
 

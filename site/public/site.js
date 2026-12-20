@@ -61,3 +61,78 @@ copyButton.addEventListener("click", async () => {
     copyButton.textContent = "Copy commands";
   }, 3000);
 });
+
+const viewport = document.querySelector("#diagram-viewport");
+const diagram = document.querySelector("#blindspot-diagram");
+const diagramTools = document.querySelector("#diagram-tools");
+const zoomOut = diagramTools.querySelector('[data-diagram-zoom="out"]');
+const zoomIn = diagramTools.querySelector('[data-diagram-zoom="in"]');
+const scaleOutput = document.querySelector("#diagram-scale");
+
+if (diagram) {
+  const naturalWidth = diagram.viewBox.baseVal.width;
+  const maxScale = 2;
+  let scale = null;
+
+  const fitScale = () => Math.min(1, viewport.clientWidth / naturalWidth);
+  const currentScale = () => Math.max(fitScale(), scale ?? 0);
+
+  function renderDiagram() {
+    const current = currentScale();
+    diagram.style.width = (current * naturalWidth) + "px";
+    scaleOutput.value = Math.round(current * 100) + "%";
+    zoomOut.disabled = current <= fitScale();
+    zoomIn.disabled = current >= maxScale;
+  }
+
+  diagramTools.hidden = false;
+  diagramTools.addEventListener("click", (event) => {
+    const action = event.target.closest("button")?.dataset.diagramZoom;
+    if (!action) return;
+
+    const before = currentScale();
+    const centerX = viewport.getBoundingClientRect().left + viewport.clientWidth / 2
+      - diagram.getBoundingClientRect().left;
+    const top = viewport.scrollTop;
+    if (action === "fit") scale = null;
+    if (action === "actual") scale = 1;
+    if (action === "in") scale = Math.min(maxScale, before * 1.4);
+    if (action === "out") scale = Math.max(fitScale(), before / 1.4);
+    renderDiagram();
+
+    const ratio = currentScale() / before;
+    viewport.scrollLeft = centerX * ratio - viewport.clientWidth / 2;
+    viewport.scrollTop = top * ratio;
+  });
+
+  new ResizeObserver(renderDiagram).observe(viewport);
+  renderDiagram();
+
+  // Leave touch scrolling and source links to the browser.
+  let drag;
+  viewport.addEventListener("pointerdown", (event) => {
+    if (event.pointerType !== "mouse" || event.button !== 0 || event.target.closest("a")) return;
+    // Keep the native scrollbars draggable.
+    if (event.clientX >= viewport.getBoundingClientRect().left + viewport.clientWidth
+      || event.clientY >= viewport.getBoundingClientRect().top + viewport.clientHeight) return;
+    drag = {
+      x: event.clientX,
+      y: event.clientY,
+      left: viewport.scrollLeft,
+      top: viewport.scrollTop,
+    };
+    viewport.setPointerCapture(event.pointerId);
+    viewport.classList.add("is-dragging");
+  });
+
+  viewport.addEventListener("pointermove", (event) => {
+    if (!drag) return;
+    viewport.scrollLeft = drag.left + drag.x - event.clientX;
+    viewport.scrollTop = drag.top + drag.y - event.clientY;
+  });
+
+  viewport.addEventListener("lostpointercapture", () => {
+    drag = null;
+    viewport.classList.remove("is-dragging");
+  });
+}
