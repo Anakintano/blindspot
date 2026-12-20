@@ -1,0 +1,128 @@
+{
+  "environment": {
+    "arch": "arm64",
+    "cpu": "Apple M5",
+    "logical_cores": 10,
+    "os_version": "26.5.1",
+    "packages": {
+      "Pillow": "13.0.0",
+      "matplotlib": "3.11.2",
+      "numpy": "2.5.5",
+      "psutil": "7.2.2",
+      "scikit-learn": "1.10.0",
+      "scipy": "1.18.1",
+      "sentence-transformers": "6.3.0",
+      "threadpoolctl": "3.8.0",
+      "torch": "2.16.0",
+      "torchvision": "0.29.2",
+      "transformers": "5.27.1"
+    },
+    "python": "3.12.14",
+    "system": "Darwin",
+    "threads": {
+      "MKL_NUM_THREADS": null,
+      "OMP_NUM_THREADS": null,
+      "OPENBLAS_NUM_THREADS": null,
+      "VECLIB_MAXIMUM_THREADS": "4"
+    }
+  },
+  "results": [
+    {
+      "batch_size": 1,
+      "device": "cpu",
+      "images_per_second": 163.82609007264713,
+      "max_abs_delta_vs_first": 0.0,
+      "min_cosine_vs_first": 0.9999999999999997,
+      "n": 96,
+      "process_peak_mib": 568.65625,
+      "seconds": [
+        0.5853710829978809,
+        0.5859872500004712,
+        0.5861242089886218,
+        0.5896588749892544,
+        0.5848870420013554
+      ]
+    },
+    {
+      "batch_size": 8,
+      "device": "cpu",
+      "images_per_second": 179.43626161703978,
+      "max_abs_delta_vs_first": 0.0,
+      "min_cosine_vs_first": 0.9999999999999997,
+      "n": 96,
+      "process_peak_mib": 725.875,
+      "seconds": [
+        0.5382702909992076,
+        0.5342294999863952,
+        0.5390520409855526,
+        0.5350089170096908,
+        0.5331825839821249
+      ]
+    },
+    {
+      "batch_size": 32,
+      "device": "cpu",
+      "images_per_second": 177.6031346933518,
+      "max_abs_delta_vs_first": 0.0,
+      "min_cosine_vs_first": 0.9999999999999997,
+      "n": 96,
+      "process_peak_mib": 1307.59375,
+      "seconds": [
+        0.5405310000060126,
+        0.553633165982319,
+        0.5290233329869807,
+        0.5350242080166936,
+        0.5473812079872005
+      ]
+    },
+    {
+      "batch_size": 1,
+      "device": "mps",
+      "images_per_second": 434.7232161839357,
+      "max_abs_delta_vs_first": 1.0013580322265625e-05,
+      "min_cosine_vs_first": 0.9999999999992962,
+      "n": 96,
+      "process_peak_mib": 1484.46875,
+      "seconds": [
+        0.21870050000143237,
+        0.21868204200291075,
+        0.22083016601391137,
+        0.22192954199272208,
+        0.2213295410037972
+      ]
+    },
+    {
+      "batch_size": 8,
+      "device": "mps",
+      "images_per_second": 792.6705520653621,
+      "max_abs_delta_vs_first": 1.0013580322265625e-05,
+      "min_cosine_vs_first": 0.9999999999992962,
+      "n": 96,
+      "process_peak_mib": 1493.515625,
+      "seconds": [
+        0.12147879201802425,
+        0.12111887498758733,
+        0.12093858301523142,
+        0.12079370798892342,
+        0.12110958297853358
+      ]
+    },
+    {
+      "batch_size": 32,
+      "device": "mps",
+      "images_per_second": 808.6321480451762,
+      "max_abs_delta_vs_first": 1.0013580322265625e-05,
+      "min_cosine_vs_first": 0.9999999999992962,
+      "n": 96,
+      "process_peak_mib": 1501.96875,
+      "seconds": [
+        0.11920812499010935,
+        0.11859770899172872,
+        0.11901133300852962,
+        0.11871900002006441,
+        0.11846608298947103
+      ]
+    }
+  ],
+  "torch_threads": 4
+}

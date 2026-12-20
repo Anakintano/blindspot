@@ -1,0 +1,21 @@
+name: Workflow request
+description: Describe a missing capability in an actual evaluation workflow
+title: "[Workflow] "
+body:
+  - type: markdown
+    attributes:
+      value: Share no original inputs or private reports. Aggregate shape ranges and synthetic examples are enough.
+  - type: textarea
+    id: task
+    attributes:
+      label: What decision are you trying to make?
+      description: Include the task type, approximate scale, constraints and current workaround.
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: How would you know the change helped?
+      description: Describe the expected result and the smallest example that would demonstrate it.
+    validations:
+      required: true

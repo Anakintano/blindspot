@@ -1,0 +1,275 @@
+{
+  "revision": "86caba2fbbd1d658e2d25dfbbbc4854d1fc65cae",
+  "dataset": "waterbirds",
+  "seed": 11,
+  "threads": 2,
+  "budget": 512,
+  "audit": {
+    "seconds": 0.3115875399999998,
+    "calls": 135882,
+    "top_self_seconds": [
+      {
+        "source": "_linalg.py",
+        "line": 1666,
+        "function": "svd",
+        "calls": 6,
+        "seconds": 0.121447629,
+        "cumulative_seconds": 0.121523501
+      },
+      {
+        "source": "discovery.py",
+        "line": 96,
+        "function": "<genexpr>",
+        "calls": 6296,
+        "seconds": 0.021565886000000003,
+        "cumulative_seconds": 0.025780559
+      },
+      {
+        "source": "~",
+        "line": 0,
+        "function": "<method 'reduce' of 'numpy.ufunc' objects>",
+        "calls": 4905,
+        "seconds": 0.017262286,
+        "cumulative_seconds": 0.017262286
+      },
+      {
+        "source": "~",
+        "line": 0,
+        "function": "<built-in method numpy._core._multiarray_umath.c_einsum>",
+        "calls": 3225,
+        "seconds": 0.014524456000000002,
+        "cumulative_seconds": 0.014524456000000002
+      },
+      {
+        "source": "embeddings.py",
+        "line": 11,
+        "function": "unit_rows",
+        "calls": 26,
+        "seconds": 0.014186745,
+        "cumulative_seconds": 0.039345496
+      },
+      {
+        "source": "~",
+        "line": 0,
+        "function": "<method 'compress' of 'zlib.Compress' objects>",
+        "calls": 56,
+        "seconds": 0.010363131000000001,
+        "cumulative_seconds": 0.010363131000000001
+      },
+      {
+        "source": "embeddings.py",
+        "line": 38,
+        "function": "transform",
+        "calls": 14,
+        "seconds": 0.009950292000000001,
+        "cumulative_seconds": 0.012370749
+      },
+      {
+        "source": "core.py",
+        "line": 35,
+        "function": "matrix",
+        "calls": 852,
+        "seconds": 0.009244572000000001,
+        "cumulative_seconds": 0.015515524000000001
+      },
+      {
+        "source": "mixture.py",
+        "line": 18,
+        "function": "gaussian_log_pdf",
+        "calls": 172,
+        "seconds": 0.008631918,
+        "cumulative_seconds": 0.016371214000000002
+      },
+      {
+        "source": "mixture.py",
+        "line": 107,
+        "function": "_maximize",
+        "calls": 168,
+        "seconds": 0.007887359,
+        "cumulative_seconds": 0.017643715
+      },
+      {
+        "source": "statistics.py",
+        "line": 35,
+        "function": "bootstrap_difference",
+        "calls": 40,
+        "seconds": 0.005782484,
+        "cumulative_seconds": 0.008022413
+      },
+      {
+        "source": "~",
+        "line": 0,
+        "function": "<built-in method builtins.abs>",
+        "calls": 277,
+        "seconds": 0.005769248,
+        "cumulative_seconds": 0.005769248
+      },
+      {
+        "source": "_linalg.py",
+        "line": 2615,
+        "function": "norm",
+        "calls": 26,
+        "seconds": 0.005718919,
+        "cumulative_seconds": 0.009276459
+      },
+      {
+        "source": "training.py",
+        "line": 15,
+        "function": "objective",
+        "calls": 58,
+        "seconds": 0.005168407000000001,
+        "cumulative_seconds": 0.006037251
+      },
+      {
+        "source": "~",
+        "line": 0,
+        "function": "<built-in method numpy.asarray>",
+        "calls": 2114,
+        "seconds": 0.004702236,
+        "cumulative_seconds": 0.004702236
+      },
+      {
+        "source": "mixture.py",
+        "line": 134,
+        "function": "_expect",
+        "calls": 172,
+        "seconds": 0.0036295890000000003,
+        "cumulative_seconds": 0.026897174000000003
+      }
+    ]
+  },
+  "rank": {
+    "seconds": 0.671454624,
+    "calls": 47196,
+    "top_self_seconds": [
+      {
+        "source": "active_learning.py",
+        "line": 77,
+        "function": "_distances",
+        "calls": 2048,
+        "seconds": 0.39970031100000003,
+        "cumulative_seconds": 0.39970031100000003
+      },
+      {
+        "source": "active_learning.py",
+        "line": 99,
+        "function": "badge_distances",
+        "calls": 512,
+        "seconds": 0.11047024800000001,
+        "cumulative_seconds": 0.11047024800000001
+      },
+      {
+        "source": "active_learning.py",
+        "line": 82,
+        "function": "nearest",
+        "calls": 3,
+        "seconds": 0.040367906,
+        "cumulative_seconds": 0.043023874000000004
+      },
+      {
+        "source": "_linalg.py",
+        "line": 1666,
+        "function": "svd",
+        "calls": 1,
+        "seconds": 0.015373167000000002,
+        "cumulative_seconds": 0.015386958000000001
+      },
+      {
+        "source": "active_learning.py",
+        "line": 107,
+        "function": "_badge",
+        "calls": 1,
+        "seconds": 0.013370468000000002,
+        "cumulative_seconds": 0.125748083
+      },
+      {
+        "source": "~",
+        "line": 0,
+        "function": "<built-in method numpy._core._multiarray_umath.c_einsum>",
+        "calls": 1794,
+        "seconds": 0.011903639,
+        "cumulative_seconds": 0.011903639
+      },
+      {
+        "source": "~",
+        "line": 0,
+        "function": "<method 'reduce' of 'numpy.ufunc' objects>",
+        "calls": 2583,
+        "seconds": 0.011102039000000001,
+        "cumulative_seconds": 0.011102039000000001
+      },
+      {
+        "source": "embeddings.py",
+        "line": 11,
+        "function": "unit_rows",
+        "calls": 15,
+        "seconds": 0.01027663,
+        "cumulative_seconds": 0.025080959
+      },
+      {
+        "source": "active_learning.py",
+        "line": 134,
+        "function": "acquire",
+        "calls": 8,
+        "seconds": 0.006996134,
+        "cumulative_seconds": 0.60503804
+      },
+      {
+        "source": "core.py",
+        "line": 35,
+        "function": "matrix",
+        "calls": 474,
+        "seconds": 0.005938163000000001,
+        "cumulative_seconds": 0.010011627
+      },
+      {
+        "source": "mixture.py",
+        "line": 18,
+        "function": "gaussian_log_pdf",
+        "calls": 103,
+        "seconds": 0.004947695,
+        "cumulative_seconds": 0.009266539
+      },
+      {
+        "source": "mixture.py",
+        "line": 107,
+        "function": "_maximize",
+        "calls": 101,
+        "seconds": 0.0048385730000000005,
+        "cumulative_seconds": 0.010675130000000001
+      },
+      {
+        "source": "~",
+        "line": 0,
+        "function": "<method 'argmax' of 'numpy.ndarray' objects>",
+        "calls": 2062,
+        "seconds": 0.004503803000000001,
+        "cumulative_seconds": 0.004503803000000001
+      },
+      {
+        "source": "~",
+        "line": 0,
+        "function": "<built-in method builtins.abs>",
+        "calls": 158,
+        "seconds": 0.003618996,
+        "cumulative_seconds": 0.003618996
+      },
+      {
+        "source": "memmap.py",
+        "line": 358,
+        "function": "__getitem__",
+        "calls": 11,
+        "seconds": 0.003393086,
+        "cumulative_seconds": 0.0034255020000000004
+      },
+      {
+        "source": "_linalg.py",
+        "line": 2615,
+        "function": "norm",
+        "calls": 15,
+        "seconds": 0.003154661,
+        "cumulative_seconds": 0.005687663000000001
+      }
+    ]
+  }
+}

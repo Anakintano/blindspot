@@ -1,0 +1,80 @@
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[project]
+name = "blindspot-audit"
+version = "0.1.0"
+description = "Discover and independently validate classification errors, then prioritize labels locally."
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+license-files = ["LICENSE", "THIRD_PARTY.md", "src/blindspot/ui/licenses/*.txt"]
+authors = [{name="Blindspot contributors"}]
+dependencies = ["numpy>=1.26,<3", "scipy>=1.13,<2", "PyYAML>=6.0.2,<7"]
+keywords = ["machine-learning", "diagnostics", "slice-discovery", "active-learning"]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3 :: Only",
+  "Intended Audience :: Science/Research",
+  "Topic :: Scientific/Engineering :: Artificial Intelligence"
+]
+
+[project.optional-dependencies]
+app = ["fastapi>=0.120,<1", "pydantic>=2.9,<3", "uvicorn>=0.35,<1", "python-multipart>=0.0.26,<1"]
+torch = ["torch>=2.6", "torchvision>=0.21", "pillow>=11.2"]
+text = ["transformers>=4.55,<6", "sentence-transformers>=5,<7", "safetensors>=0.6"]
+bench = ["scikit-learn>=1.6", "matplotlib>=3.9", "psutil>=6", "threadpoolctl>=3.5"]
+dev = ["pytest>=8", "pytest-cov", "ruff", "mypy", "types-PyYAML", "httpx", "httpx2>=2", "build", "hatchling>=1.27", "scikit-learn>=1.6"]
+notebooks = ["nbformat>=5.10", "nbclient>=0.10", "ipykernel>=6.29"]
+paper = ["markdown-it-py>=3", "pymupdf>=1.25", "playwright>=1.50"]
+qa = ["playwright>=1.50", "pip-audit>=2.9"]
+
+[tool.hatch.build]
+# Editable imports use src directly. The CLI resolves sibling benchmark
+# sources from a checkout, while a release wheel installs them in-package.
+dev-mode-dirs = ["src"]
+
+[tool.hatch.build.targets.wheel]
+only-include = ["src/blindspot", "benchmarks", "experiments"]
+
+[tool.hatch.build.targets.wheel.sources]
+"src" = ""
+"benchmarks" = "blindspot/benchmarks"
+"experiments" = "blindspot/benchmarks/configs"
+
+[tool.hatch.build.targets.sdist]
+include = [
+  "/src/blindspot", "/benchmarks/*.py", "/experiments/*.json", "/tests/*.py",
+  "/examples/*.py", "/scripts/__init__.py", "/scripts/tables.py", "/scripts/verify_results.py",
+  "/scripts/verify_fits.py", "/scripts/check_replay.py",
+  "/README.md", "/LICENSE", "/THIRD_PARTY.md", "/SECURITY.md", "/CHANGELOG.md",
+  "/docs/*.md", "/pyproject.toml"
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = ["--strict-markers", "--strict-config", "-ra"]
+markers = ["optional: optional framework integration", "slow: larger simulations"]
+
+[tool.ruff]
+target-version = "py311"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E4","E7","E9","F","I","B","UP","RUF"]
+ignore = ["RUF001","RUF002","RUF003"]
+
+[tool.mypy]
+python_version = "3.12"
+check_untyped_defs = true
+disallow_untyped_defs = true
+warn_unused_ignores = true
+warn_redundant_casts = true
+no_implicit_optional = true
+ignore_missing_imports = true
+
+[project.scripts]
+blindspot = "blindspot.cli:main"

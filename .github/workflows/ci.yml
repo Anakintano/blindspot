@@ -1,0 +1,101 @@
+name: Validation
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+env:
+  HF_HUB_OFFLINE: "1"
+  HF_HUB_DISABLE_TELEMETRY: "1"
+  OPENBLAS_NUM_THREADS: "2"
+  MKL_NUM_THREADS: "2"
+  OMP_NUM_THREADS: "2"
+  VECLIB_MAXIMUM_THREADS: "2"
+
+jobs:
+  core:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ["3.11", "3.12", "3.14"]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: ${{ matrix.python }}
+      - if: matrix.python == '3.11'
+        run: python -m pip install -e '.[app,dev]' pillow numpy==1.26.4 scipy==1.13.0 PyYAML==6.0.2
+      - if: matrix.python != '3.11'
+        run: python -m pip install -e '.[app,dev]' pillow
+      - run: python -m pip check
+      - run: python -m pytest -q --cov=blindspot --cov-report=term-missing
+      - if: matrix.python == '3.12'
+        run: |
+          ruff check src tests examples benchmarks scripts
+          ruff format --check src tests examples benchmarks scripts
+          mypy src/blindspot
+          python -m scripts.check_docs
+          python -m build
+          python scripts/check_dist.py
+          python -m venv "$RUNNER_TEMP/release"
+          target="$RUNNER_TEMP/release/bin/python"
+          wheel=$(find dist -name '*.whl' -print -quit)
+          "$target" -m pip install "$wheel"
+          "$target" -I scripts/smoke_install.py
+          "$target" -m pip install "$wheel"'[app]'
+          "$target" -m pip check
+          "$target" -I scripts/smoke_install.py --app
+          "$target" -m scripts.check_docs --walkthroughs
+
+  adapters:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+      - run: python -m pip install torch torchvision --index-url https://download.pytorch.org/whl/cpu
+      - run: python -m pip install -e '.[app,dev,torch,text]'
+      - run: python -m pip check
+      - run: python -m pytest -q tests/test_adapters.py tests/test_examples.py
+
+  dashboard:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: "24"
+          package-manager-cache: false
+      - run: python -m pip install -e '.[app,qa,notebooks]'
+      - run: python -m playwright install --with-deps --only-shell chromium
+      - working-directory: frontend
+        run: |
+          npm ci --ignore-scripts
+          npx --no-install prettier --check src index.html
+          npm run typecheck
+          npm run lint
+          npm test
+          npm run build
+          git diff --exit-code -- ../src/blindspot/ui
+          test -z "$(git status --porcelain -- ../src/blindspot/ui)"
+          npm audit
+      - run: npm ci --prefix scripts/paper --ignore-scripts && npm audit --prefix scripts/paper
+      - run: python -m scripts.dashboard_qa --output .local/qa
+      - run: pip-audit -r requirements/reference-macos-py312.txt --no-deps --disable-pip

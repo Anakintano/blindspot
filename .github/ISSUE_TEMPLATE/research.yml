@@ -1,0 +1,27 @@
+name: Research or reproduction finding
+description: Report a disagreement, missing baseline or experimental design concern
+title: "[Research] "
+body:
+  - type: markdown
+    attributes:
+      value: Use only public artifact paths or synthetic counts. Do not attach data, model files or private reports.
+  - type: input
+    id: artifact
+    attributes:
+      label: Version, study, file and seed
+    validations:
+      required: true
+  - type: textarea
+    id: method
+    attributes:
+      label: Procedure and expected comparison
+      description: Include the split unit, label budget, reference baseline, metric and numerical environment.
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Observation and uncertainty
+      description: Explain the discrepancy or missing control, with a minimal independent check when possible.
+    validations:
+      required: true

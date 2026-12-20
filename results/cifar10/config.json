@@ -1,0 +1,51 @@
+{
+  "budgets": [
+    32,
+    128,
+    512
+  ],
+  "calibration": 500,
+  "classes": 10,
+  "dataset": "cifar10",
+  "discovery": 1250,
+  "features": "resnet",
+  "initial": 2500,
+  "l2": 0.001,
+  "max_overall_drop": 0.01,
+  "methods": [
+    "random",
+    "entropy",
+    "margin",
+    "diversity",
+    "coreset",
+    "badge",
+    "hybrid",
+    "failure"
+  ],
+  "primary_budget": 128,
+  "score": {
+    "coverage": 0.1,
+    "diversity": 0.15,
+    "failure": 0.4,
+    "uncertainty": 0.35
+  },
+  "seeds": [
+    11,
+    23,
+    37,
+    41,
+    59
+  ],
+  "slices": {
+    "alpha": 0.05,
+    "bootstrap": 2000,
+    "confidence_feature": true,
+    "dimensions": 16,
+    "error_weight": 2.0,
+    "k": 12,
+    "min_support": 20,
+    "variance_floor": 0.001
+  },
+  "tune": 500,
+  "version": "binary"
+}

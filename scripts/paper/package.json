@@ -1,0 +1,1 @@
+{"name":"blindspot-paper","private":true,"version":"0.1.0","description":"Local math rendering for the reproducible report","dependencies":{"katex":"0.19.1"}}

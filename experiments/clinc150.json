@@ -1,0 +1,51 @@
+{
+  "dataset": "clinc150",
+  "version": "data_full",
+  "seeds": [
+    11,
+    23,
+    37,
+    41,
+    59
+  ],
+  "initial": 1200,
+  "tune": 500,
+  "calibration": 500,
+  "discovery": 1250,
+  "budgets": [
+    32,
+    128,
+    512
+  ],
+  "l2": 0.001,
+  "methods": [
+    "random",
+    "entropy",
+    "margin",
+    "diversity",
+    "coreset",
+    "badge",
+    "hybrid",
+    "failure"
+  ],
+  "slices": {
+    "k": 12,
+    "dimensions": 16,
+    "error_weight": 2.0,
+    "variance_floor": 0.001,
+    "confidence_feature": true,
+    "min_support": 20,
+    "alpha": 0.05,
+    "bootstrap": 2000
+  },
+  "score": {
+    "uncertainty": 0.35,
+    "failure": 0.4,
+    "diversity": 0.15,
+    "coverage": 0.1
+  },
+  "primary_budget": 128,
+  "max_overall_drop": 0.01,
+  "classes": 10,
+  "features": "minilm"
+}

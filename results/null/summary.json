@@ -1,0 +1,24 @@
+{
+  "null": {
+    "n": 1000,
+    "any_confirmed": 29,
+    "fraction": 0.029,
+    "ci": [
+      0.020266448156698758,
+      0.04133835833669417
+    ],
+    "any_raw_p_below_threshold": 205
+  },
+  "alternative": {
+    "n": 1000,
+    "any_confirmed": 998,
+    "fraction": 0.998,
+    "ci": [
+      0.9927371921365078,
+      0.9994513564118793
+    ],
+    "any_raw_p_below_threshold": 1000,
+    "pooled_recall": 0.9937380330198335,
+    "pooled_precision": 0.9258083335203178
+  }
+}

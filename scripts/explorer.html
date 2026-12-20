@@ -1,0 +1,546 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Blindspot | Paired labeling experiments</title>
+    <style>
+      :root {
+        color-scheme: light dark;
+        --ink: var(--foreground, light-dark(#162d32, #edf6f5));
+        --sub: var(--muted-foreground, light-dark(#465c62, #b3c7ca));
+        --line: var(--border, light-dark(#cfdddf, #3a555b));
+        --tint: var(--secondary, light-dark(#edf4f4, #1d3439));
+        --mark: var(--chart-2, light-dark(#006f64, #75d8c1));
+        --surface: var(--card, light-dark(#fff, #111f23));
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        color: var(--ink);
+        font: 14px/1.45 var(--font-sans, system-ui, sans-serif);
+        font-variant-numeric: tabular-nums;
+      }
+      main {
+        max-width: 850px;
+        margin: 0 auto;
+      }
+      body.standalone {
+        background-color: var(--surface);
+        padding: clamp(18px, 5vw, 48px) clamp(10px, 3vw, 24px);
+      }
+      header {
+        margin-bottom: 22px;
+      }
+      header strong {
+        color: var(--mark);
+        font-size: 12px;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+      }
+      h1 {
+        font-size: clamp(22px, 4vw, 32px);
+        line-height: 1.2;
+        letter-spacing: -0.03em;
+        margin: 7px 0 0;
+      }
+      header p {
+        font-size: 14px;
+      }
+      .filters {
+        display: grid;
+        grid-template-columns: 1.17fr 1.3fr 0.75fr 1fr;
+        gap: 10px;
+        align-items: end;
+      }
+      label {
+        color: var(--sub);
+        font-size: 12px;
+        font-weight: 600;
+        min-width: 0;
+      }
+      select {
+        display: block;
+        width: 100%;
+        margin-top: 4px;
+        padding: 7px 5px;
+        border: 1px solid var(--line);
+        border-radius: 6px;
+        font: 500 13px var(--font-sans, system-ui, sans-serif);
+        color: var(--ink);
+        background-color: var(--surface);
+      }
+      select:focus-visible,
+      summary:focus-visible,
+      button:focus-visible {
+        outline: 2px solid var(--ring, var(--ink));
+        outline-offset: 2px;
+      }
+      p {
+        margin: 9px 0;
+        font-size: 12.5px;
+        color: var(--sub);
+      }
+      p b {
+        color: var(--ink);
+      }
+      .row {
+        display: grid;
+        grid-template-columns: 108px 61px minmax(90px, 1fr) 182px;
+        gap: 12px;
+        align-items: center;
+        width: 100%;
+        min-height: 36px;
+        text-align: left;
+        border: 0;
+        border-bottom: 1px solid var(--line);
+        padding: 2px 0;
+        font-size: 13px;
+      }
+      .row span {
+        min-width: 0;
+      }
+      .row span:nth-child(2),
+      .row span:last-child {
+        text-align: right;
+      }
+      button.row {
+        background: transparent;
+        color: inherit;
+        cursor: pointer;
+        font-family: inherit;
+        font-variant-numeric: tabular-nums;
+      }
+      button.row:hover {
+        background: color-mix(in srgb, var(--tint) 55%, transparent);
+      }
+      .row[aria-pressed="true"] {
+        font-weight: 650;
+        background: var(--tint);
+      }
+      .head {
+        color: var(--sub);
+        font-weight: 600;
+        font-size: 11.5px;
+      }
+      .head span:nth-child(3) {
+        text-align: center;
+      }
+      .plot {
+        position: relative;
+        height: 30px;
+      }
+      .plot i,
+      .axis i {
+        position: absolute;
+        display: block;
+      }
+      .zero {
+        top: 0;
+        bottom: 0;
+        border-left: 1px dashed var(--sub);
+        opacity: 0.7;
+      }
+      .band {
+        top: 14px;
+        height: 2px;
+        background: currentColor;
+        opacity: 0.85;
+      }
+      .band:before,
+      .band:after {
+        content: "";
+        position: absolute;
+        top: -3px;
+        width: 1.5px;
+        height: 8px;
+        background: currentColor;
+      }
+      .band:before {
+        left: 0;
+      }
+      .band:after {
+        right: 0;
+      }
+      .point {
+        width: 9px;
+        height: 9px;
+        top: 10.5px;
+        border-radius: 50%;
+        background: currentColor;
+        transform: translateX(-50%);
+      }
+      .row[aria-pressed="true"] .point {
+        width: 12px;
+        height: 12px;
+        top: 9px;
+        outline: 2px solid var(--tint);
+        background: var(--mark);
+      }
+      .ref .point {
+        border-radius: 1px;
+        transform: translateX(-50%) rotate(45deg);
+        height: 7px;
+        width: 7px;
+        top: 11.5px;
+      }
+      .ref {
+        color: var(--sub);
+      }
+      .edge {
+        font-size: 12px;
+        white-space: nowrap;
+      }
+      .axis {
+        position: relative;
+        color: var(--sub);
+        height: 20px;
+        margin: 3px 194px 0 193px;
+        font-size: 11px;
+      }
+      .axis i {
+        font-style: normal;
+        transform: translateX(-50%);
+        white-space: nowrap;
+      }
+      summary {
+        font-size: 13px;
+        font-weight: 600;
+        cursor: pointer;
+        padding: 6px 0;
+      }
+      summary:hover {
+        text-decoration: underline;
+      }
+      table {
+        border-collapse: collapse;
+        width: 100%;
+        font-size: 12px;
+      }
+      td,
+      th {
+        padding: 4px 0;
+        border-bottom: 1px solid var(--line);
+        text-align: right;
+      }
+      td:first-child,
+      th:first-child {
+        text-align: left;
+      }
+      #note {
+        line-height: 1.55;
+      }
+      details {
+        margin-top: 6px;
+        border-top: 1px solid var(--line);
+      }
+      @media (max-width: 620px) {
+        .filters {
+          grid-template-columns: 1fr 1fr;
+          gap: 7px 10px;
+        }
+        .row {
+          grid-template-columns: 1fr 59px 165px;
+          column-gap: 5px;
+          row-gap: 0;
+          padding: 4px 0;
+          font-size: 12px;
+          min-height: 45px;
+        }
+        .row .plot {
+          grid-row: 2;
+          grid-column: 1 / -1;
+          margin: 0 8px;
+          height: 21px;
+        }
+        .plot .band {
+          top: 10px;
+        }
+        .plot .point {
+          top: 6.5px;
+        }
+        .row[aria-pressed="true"] .point {
+          top: 5px;
+        }
+        .ref .point {
+          top: 7.5px;
+        }
+        .head {
+          min-height: 24px;
+          font-size: 11px;
+        }
+        .head span:nth-child(3) {
+          display: none;
+        }
+        .axis {
+          margin: 3px 10px 0;
+        }
+        .edge {
+          font-size: 11px;
+        }
+        p {
+          font-size: 12px;
+        }
+      }
+      @media (max-width: 380px) {
+        .row {
+          grid-template-columns: 1fr 50px 154px;
+          font-size: 11.2px;
+        }
+        .edge {
+          font-size: 11px;
+          white-space: normal;
+        }
+        .filters {
+          gap: 6px;
+        }
+        select {
+          font-size: 12px;
+        }
+      }
+    </style>
+  </head>
+  <body class="standalone">
+    <main aria-label="Blindspot labeling experiments">
+      <header>
+        <strong>Blindspot · Labeling experiments</strong>
+        <h1>How did the choice of examples affect accuracy?</h1>
+        <p>
+          Compare eight ways to spend the same labeling budget. Select a row to
+          see how the two policies performed on each paired run.
+        </p>
+      </header>
+      <div class="filters">
+        <label
+          >Dataset<select id="study">
+            <option value="waterbirds">Waterbirds</option>
+            <option value="cifar10">CIFAR-10 subset</option>
+            <option value="clinc150">CLINC150 domains</option>
+          </select></label
+        >
+        <label
+          >Test accuracy<select id="metric">
+            <option value="0">Worst group</option>
+            <option value="1">Overall</option>
+          </select></label
+        >
+        <label
+          >Extra labels<select id="budget">
+            <option>32</option>
+            <option selected>128</option>
+            <option>512</option>
+          </select></label
+        >
+        <label>Reference<select id="base"></select></label>
+      </div>
+      <p id="design"></p>
+      <div class="row head" aria-hidden="true">
+        <span>Policy</span><span>Mean</span
+        ><span>Change in percentage points</span
+        ><span>Change [95% interval]</span>
+      </div>
+      <div
+        id="chart"
+        role="group"
+        aria-label="Select a policy to inspect its paired results"
+      ></div>
+      <div id="ticks" class="axis" aria-hidden="true"></div>
+      <p id="note" aria-live="polite"></p>
+      <details id="values">
+        <summary id="caption">Inspect paired seeds</summary>
+        <table>
+          <thead>
+            <tr>
+              <th>Seed</th>
+              <th id="first"></th>
+              <th id="second"></th>
+              <th>Change</th>
+            </tr>
+          </thead>
+          <tbody id="rows"></tbody>
+        </table>
+      </details>
+      <noscript
+        >Enable JavaScript to switch comparisons or open the policies CSV in the
+        tables directory.</noscript
+      >
+    </main>
+    <script id="measurements" type="application/json">
+      DATA_GOES_HERE
+    </script>
+    <script>
+      "use strict";
+      const get = (id) => document.getElementById(id);
+      const studies = JSON.parse(get("measurements").textContent);
+      const names = {
+        failure: "Failure-aware",
+        entropy: "Entropy",
+        margin: "Margin",
+        hybrid: "Hybrid",
+        badge: "BADGE",
+        coreset: "Core-set",
+        diversity: "Diversity",
+        random: "Random",
+      };
+      const groupNames = {
+        waterbirds: "4 bird type × background groups",
+        cifar10: "5 image conditions",
+        clinc150: "150 hidden intents",
+      };
+      const mean = (xs) => xs.reduce((sum, x) => sum + x, 0) / xs.length;
+      const rate = (x) => x.toFixed(2) + "%";
+      const pts = (x) =>
+        Math.abs(x) < 0.005
+          ? "0.00"
+          : (x < 0 ? "−" : "+") + Math.abs(x).toFixed(2);
+      const fmt = (x) => x.toLocaleString("en-US");
+      const pct = (x) => x.toFixed(4) + "%";
+      let focus = "failure";
+      for (const [key, name] of Object.entries(names))
+        get("base").add(
+          new Option(name, key, key === "random", key === "random"),
+        );
+      function render(restore = false) {
+        const id = get("study").value,
+          d = studies[id],
+          m = Number(get("metric").value),
+          b = get("budget").value,
+          ref = get("base").value;
+        const scores = (k) => d.rates[k + "_" + b].map((pair) => pair[m]);
+        const baseline = scores(ref),
+          n = baseline.length;
+        const points = Object.keys(names).map((key) => {
+          const values = scores(key),
+            delta = values.map((v, j) => v - baseline[j]),
+            mu = mean(delta);
+          const half =
+            d.critical *
+            Math.sqrt(
+              delta.reduce((s, x) => s + (x - mu) ** 2, 0) / (n * (n - 1)),
+            );
+          return { key, values, delta, mu, lo: mu - half, hi: mu + half };
+        });
+        const low = Math.min(...points.map((p) => p.lo)),
+          high = Math.max(...points.map((p) => p.hi));
+        const step =
+          [0.5, 1, 2, 5, 10, 20, 40].find((s) => s * 5 >= high - low) || 50;
+        const left = Math.min(-step, Math.floor(low / step) * step),
+          right = Math.max(step, Math.ceil(high / step) * step);
+        const map = (x) => 4 + (92 * (x - left)) / (right - left);
+        const origin = map(0);
+        get("ticks").replaceChildren();
+        for (let x = left; x <= right; x += step) {
+          const tick = document.createElement("i");
+          tick.style.left = pct(map(x));
+          tick.textContent = x > 0 ? "+" + x : String(x).replace("-", "−");
+          get("ticks").append(tick);
+        }
+        const subject = m
+          ? "Overall accuracy"
+          : "Lowest accuracy across " + groupNames[id];
+        get("design").innerHTML =
+          "<b>" +
+          subject +
+          "</b> · " +
+          n +
+          " paired runs on " +
+          fmt(d.test) +
+          " shared test rows";
+        const chart = get("chart");
+        chart.replaceChildren();
+        for (const p of points) {
+          const button = document.createElement("button"),
+            key = p.key;
+          button.className = "row" + (key === ref ? " ref" : "");
+          button.dataset.policy = key;
+          button.type = "button";
+          button.setAttribute("aria-pressed", String(key === focus));
+          const stats =
+            key === ref
+              ? "Reference"
+              : pts(p.mu) + " [" + pts(p.lo) + ", " + pts(p.hi) + "]";
+          button.setAttribute(
+            "aria-label",
+            names[key] +
+              " · " +
+              rate(mean(p.values)) +
+              " · " +
+              stats +
+              " · Inspect seeds",
+          );
+          button.innerHTML =
+            "<span>" +
+            names[key] +
+            "</span><span>" +
+            rate(mean(p.values)) +
+            "</span>" +
+            '<span class="plot" aria-hidden="true"><i class="zero" style="left:' +
+            pct(origin) +
+            '"></i>' +
+            '<i class="band" style="left:' +
+            pct(map(p.lo)) +
+            ";width:" +
+            pct(map(p.hi) - map(p.lo)) +
+            '"></i>' +
+            '<i class="point" style="left:' +
+            pct(map(p.mu)) +
+            '"></i></span><span class="edge">' +
+            stats +
+            "</span>";
+          button.addEventListener("click", () => {
+            focus = key;
+            get("values").open = true;
+            render(true);
+          });
+          chart.append(button);
+        }
+        if (restore)
+          chart
+            .querySelector('[aria-pressed="true"]')
+            .focus({ preventScroll: true });
+        const target = points.find((p) => p.key === focus);
+        get("caption").textContent =
+          "Inspect paired seeds · " + names[focus] + " vs " + names[ref];
+        get("first").textContent = names[focus];
+        get("second").textContent = names[ref];
+        get("rows").innerHTML = d.seeds
+          .map(
+            (s, i) =>
+              "<tr><td>" +
+              s +
+              "</td><td>" +
+              rate(target.values[i]) +
+              "</td><td>" +
+              rate(baseline[i]) +
+              "</td><td>" +
+              pts(target.delta[i]) +
+              " pp</td></tr>",
+          )
+          .join("");
+        const scope =
+          id === "waterbirds" &&
+          b === "128" &&
+          ref === "random" &&
+          focus === "failure"
+            ? "Failure-aware vs random was the prespecified comparison. Other rows are exploratory."
+            : "This comparison is exploratory.";
+        get("note").textContent =
+          "Each run used " +
+          fmt(d.initial) +
+          " training labels and " +
+          fmt(d.audit) +
+          " additional audit labels before querying. Whiskers show unadjusted paired 95% t intervals in percentage points, conditional on this dataset. " +
+          scope;
+      }
+      for (const input of document.querySelectorAll("select"))
+        input.addEventListener("change", () => {
+          if (get("base").value === focus)
+            focus = focus === "failure" ? "entropy" : "failure";
+          render();
+        });
+      render();
+    </script>
+  </body>
+</html>
