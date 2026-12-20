@@ -10,7 +10,7 @@ readme = "README.md"
 requires-python = ">=3.11"
 license = "MIT"
 license-files = ["LICENSE", "THIRD_PARTY.md", "src/blindspot/ui/licenses/*.txt"]
-authors = [{name="Blindspot contributors"}]
+authors = [{name="amohash"}]
 dependencies = ["numpy>=1.26,<3", "scipy>=1.13,<2", "PyYAML>=6.0.2,<7"]
 keywords = ["machine-learning", "diagnostics", "slice-discovery", "active-learning"]
 classifiers = [
