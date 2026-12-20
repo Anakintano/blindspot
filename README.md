@@ -2,9 +2,11 @@
 
 **Find where your classifier fails and decide what to label next.**
 
+**Project website · [blindspot.amoghastagi.dev ↗](https://blindspot.amoghastagi.dev/)**
+
 Blindspot is a local, MIT-licensed toolkit for single-label image and text classification. It finds groups of similar mistakes, checks whether the pattern holds on separate data, and ranks unlabeled examples for review. Bring embeddings and model outputs, or try the built-in synthetic demo.
 
-[**Explore Blindspot ↗**](https://blindspot.amoghastagi.dev/) · [Architecture diagram](https://gitdiagram.com/amohash/blindspot) · [Run the demo](#run-the-demo) · [See the benchmark](#waterbirds-benchmark) · [Use your predictions](#use-your-predictions) · [Read the study](research/report.md)
+[Interactive architecture diagram](https://blindspot.amoghastagi.dev/#architecture) · [Run the demo](#run-the-demo) · [See the benchmark](#waterbirds-benchmark) · [Use your predictions](#use-your-predictions) · [Read the study](research/report.md)
 
 **[Play the narrated walkthrough (0:58)](https://blindspot.amoghastagi.dev/#demo)** · [Silent preview](assets/demo/blindspot-demo.gif)
 
