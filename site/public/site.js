@@ -105,7 +105,7 @@ if (diagram) {
     viewport.scrollTop = top * ratio;
   });
 
-  new ResizeObserver(renderDiagram).observe(viewport);
+  window.addEventListener("resize", renderDiagram);
   renderDiagram();
 
   // Leave touch scrolling and source links to the browser.

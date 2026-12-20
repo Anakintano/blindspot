@@ -72,7 +72,7 @@ button { font: inherit; }
 
 .hero { display: grid; grid-template-columns: minmax(0, .84fr) minmax(0, 1fr); gap: clamp(32px, 5vw, 78px); align-items: center; padding-block: clamp(54px, 7vw, 106px) 68px; }
 .hero-copy { align-self: center; }
-.label { display: flex; align-items: center; gap: 9px; color: var(--green); font-size: 12px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; }
+.eyebrow { display: flex; align-items: center; gap: 9px; color: var(--green); font-size: 12px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; }
 .status-dot { width: 9px; height: 9px; border-radius: 50%; background: var(--green); box-shadow: 0 0 0 4px #dfece1; }
 h1 { margin-top: 15px; max-width: 10ch; font-size: clamp(56px, 6.2vw, 89px); font-weight: 790; letter-spacing: -.071em; word-spacing: .025em; line-height: .96; }
 h1 em { color: var(--green); font-family: Georgia, serif; font-weight: 400; letter-spacing: -.09em; }
@@ -111,8 +111,8 @@ h3 { font-size: 20px; line-height: 1.2; letter-spacing: -.035em; font-weight: 76
 
 .results { background: var(--deep); color: #f1f8f3; }
 .results-inner { display: grid; grid-template-columns: minmax(0, .75fr) minmax(0, 1fr); align-items: center; gap: clamp(34px, 5vw, 75px); padding-block: 76px; }
-.result-copy .label { color: #afdbcb; margin-bottom: 12px; }
-.result-copy > p:not(.label) { margin-top: 14px; color: #d3e4dc; }
+.result-copy .eyebrow { color: #afdbcb; margin-bottom: 12px; }
+.result-copy > p:not(.eyebrow) { margin-top: 14px; color: #d3e4dc; }
 .delta { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 16px; margin-top: 24px; padding-block: 12px; border-block: 1px solid #4c7065; }
 .delta > strong { color: var(--apricot); font-size: clamp(29px, 3.15vw, 41px); letter-spacing: -.06em; line-height: 1; white-space: nowrap; }
 .delta > strong span { font-size: .58em; letter-spacing: 0; }
@@ -148,7 +148,7 @@ h3 { font-size: 20px; line-height: 1.2; letter-spacing: -.035em; font-weight: 76
 .diagram-tools button:hover:not(:disabled) { background: var(--soft); }
 .diagram-tools button:disabled { opacity: .5; cursor: default; }
 .diagram-tools output { margin-inline-start: auto; padding-inline: 4px; color: var(--muted); font-size: 13px; font-variant-numeric: tabular-nums; }
-.diagram-viewport { max-height: min(72svh, 740px); overflow: auto; border-radius: inherit; cursor: grab; }
+.diagram-viewport { max-height: min(72svh, 740px); overflow: auto; scrollbar-gutter: stable; border-radius: inherit; cursor: grab; }
 .diagram-viewport.is-dragging { cursor: grabbing; user-select: none; }
 .diagram-viewport svg { display: block; height: auto; margin-inline: auto; }
 .diagram-viewport svg[style] { max-width: none !important; }
@@ -187,7 +187,7 @@ h3 { font-size: 20px; line-height: 1.2; letter-spacing: -.035em; font-weight: 76
   h1 { max-width: 14ch; font-size: clamp(53px, 10vw, 81px); }
   .hero-demo { max-width: 760px; }
   .results-inner { gap: 26px; }
-  .result-copy > p:not(.label) { font-size: 15px; }
+  .result-copy > p:not(.eyebrow) { font-size: 15px; }
 }
 @media (max-width: 700px) {
   :root { scroll-padding-top: 115px; }
