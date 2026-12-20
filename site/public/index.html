@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Blindspot — Find where your classifier fails</title>
+  <meta name="description" content="Find recurring classifier errors, validate them on separate data, and decide what to label next. A local, MIT-licensed toolkit for model evaluation.">
+  <meta name="theme-color" content="#f7f6f1">
+  <link rel="canonical" href="https://blindspot.amoghastagi.dev/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Blindspot — Find where your classifier fails">
+  <meta property="og:description" content="Find recurrent model errors, confirm them on separate data, and decide what to label next.">
+  <meta property="og:url" content="https://blindspot.amoghastagi.dev/">
+  <meta property="og:image" content="https://blindspot.amoghastagi.dev/media/social.png">
+  <meta property="og:image:alt" content="Blindspot dashboard showing overall classifier accuracy and the error rate by group.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/media/mark.svg" type="image/svg+xml">
+  <link rel="preload" href="/media/public-sans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/site.css">
+  <script src="/site.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="header">
+    <div class="wrap header-inner">
+      <a class="brand" href="/" aria-label="Blindspot home">
+        <img alt="" width="32" height="32" src="/media/mark.svg">
+        <span>Blindspot</span>
+      </a>
+      <nav aria-label="Main navigation">
+        <a href="#demo">Demo</a>
+        <a href="#results">Results</a>
+        <a href="#architecture">Architecture</a>
+      </nav>
+      <a class="github" href="https://github.com/amohash/blindspot">GitHub <span aria-hidden="true">↗</span></a>
+    </div>
+  </header>
+  <main id="main">
+    <section class="hero wrap" aria-labelledby="intro">
+      <div class="hero-copy">
+        <p class="label"><span class="status-dot" aria-hidden="true"></span> Local model evaluation</p>
+        <h1 id="intro">Find where your classifier <em>fails.</em></h1>
+        <p class="lede">Blindspot finds groups of examples a classifier repeatedly gets wrong, checks the pattern on separate data, and helps you decide what to label next.</p>
+        <div class="actions">
+          <a class="button primary" href="#demo" data-play><span class="play-icon" aria-hidden="true"></span> Play walkthrough</a>
+          <a class="button secondary" href="#quickstart">Run it locally <span aria-hidden="true">↓</span></a>
+        </div>
+        <p class="stack-note">Open source · MIT license · Python 3.11+</p>
+      </div>
+      <figure class="hero-demo" id="demo">
+        <div class="player">
+          <video id="walkthrough" src="/media/walkthrough.mp4" controls playsinline preload="none" poster="/media/walkthrough.png" aria-label="Narrated Blindspot dashboard walkthrough">
+            Your browser does not support embedded video. <a href="/media/walkthrough.mp4">Open the walkthrough</a>.
+          </video>
+        </div>
+        <figcaption>
+          <span><strong>Blindspot in 58 seconds</strong><span class="caption-note">Narration, captions, and a guided cursor</span></span>
+          <span class="time">0:58</span>
+        </figcaption>
+        <details class="transcript">
+          <summary>Read the walkthrough transcript</summary>
+          <p>The synthetic classifier scores 92.25% overall on 800 confirmation frames. Its backlit slice contains 62 errors in 137 frames. The dashboard shows an example where a horizontal stripe was predicted as vertical.</p>
+          <p>Set a labeling budget of 16 in Active Learning, generate a queue, and export it as CSV. In a separate Waterbirds benchmark, 128 additional labels brought worst-group accuracy from 27.01% with random selection to 39.64% with Blindspot. The comparison with uncertainty sampling was inconclusive.</p>
+        </details>
+        <p class="video-error" id="video-error" hidden>The video could not load. <a href="/media/walkthrough.mp4">Open the MP4</a> or read the transcript above.</p>
+      </figure>
+    </section>
+
+    <section class="workflow wrap" aria-labelledby="workflow-title">
+      <div class="section-head">
+        <h2 id="workflow-title">From repeated errors to a labeling queue</h2>
+        <p>Use model embeddings, output scores, and labels to find the examples worth a closer look.</p>
+      </div>
+      <ol class="workflow-grid">
+        <li>
+          <span class="step" aria-hidden="true">01</span>
+          <h3>Find failure groups</h3>
+          <p>Group similar inputs in the model’s embedding space. Inspect groups where the classifier makes unusually frequent mistakes.</p>
+        </li>
+        <li>
+          <span class="step" aria-hidden="true">02</span>
+          <h3>Confirm the pattern</h3>
+          <p>Test each candidate group on separate labeled examples. See error rates, uncertainty intervals, and representative mistakes.</p>
+        </li>
+        <li>
+          <span class="step" aria-hidden="true">03</span>
+          <h3>Choose what to label</h3>
+          <p>Set a budget and rank the unlabeled pool using failure risk, uncertainty, and diversity. Export the queue as CSV.</p>
+        </li>
+      </ol>
+    </section>
+
+    <section class="results" id="results" aria-labelledby="results-title">
+      <div class="wrap results-inner">
+        <div class="result-copy">
+          <p class="label">Waterbirds benchmark</p>
+          <h2 id="results-title">A fixed budget. A better worst-group result.</h2>
+          <p>The study compared acquisition methods using the same budget of <strong>128 additional labels</strong> across <strong>10 paired runs</strong>.</p>
+          <div class="delta"><strong>+12.63<span> pp</span></strong><p>Worst-group accuracy versus random selection. Paired 95% interval +9.57 to +15.69 points.</p></div>
+          <p class="caveat">The difference versus entropy-based uncertainty sampling was inconclusive.</p>
+          <a class="text-link" href="https://github.com/amohash/blindspot/blob/main/research/report.md">Read the study <span aria-hidden="true">↗</span></a>
+        </div>
+        <div class="chart" aria-labelledby="chart-title">
+          <div class="chart-head">
+            <div><h3 id="chart-title">Test accuracy</h3><p>5,794 held-out images</p></div>
+            <fieldset class="metric-switch">
+              <legend class="sr-only">Accuracy metric</legend>
+              <input type="radio" name="metric" id="metric-worst" value="worst" checked>
+              <label for="metric-worst">Worst group</label>
+              <input type="radio" name="metric" id="metric-overall" value="overall">
+              <label for="metric-overall">Overall</label>
+            </fieldset>
+          </div>
+          <p class="sr-only" id="chart-metric" aria-live="polite">Showing worst-group accuracy.</p>
+          <ul class="bars" aria-describedby="chart-metric">
+            <li class="bar-row" data-worst="27.01" data-overall="81.52" style="--score:54.02%">
+              <div class="bar-label"><span>Random selection</span><strong>27.01%</strong></div>
+              <div class="track" aria-hidden="true"><div class="bar random"></div></div>
+            </li>
+            <li class="bar-row" data-worst="39.10" data-overall="82.49" style="--score:78.20%">
+              <div class="bar-label"><span>Uncertainty only</span><strong>39.10%</strong></div>
+              <div class="track" aria-hidden="true"><div class="bar entropy"></div></div>
+            </li>
+            <li class="bar-row" data-worst="39.64" data-overall="82.66" style="--score:79.28%">
+              <div class="bar-label"><span>Blindspot</span><strong>39.64%</strong></div>
+              <div class="track" aria-hidden="true"><div class="bar failure"></div></div>
+            </li>
+          </ul>
+          <div class="axis" aria-hidden="true"><span>0%</span><span>10%</span><span>20%</span><span>30%</span><span>40%</span><span>50%</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="architecture wrap" id="architecture" aria-labelledby="architecture-title">
+      <div class="section-head architecture-heading">
+        <div>
+          <h2 id="architecture-title">Inside Blindspot</h2>
+          <p>The Python audit engine powers the SDK, CLI, and local dashboard.</p>
+        </div>
+        <a class="button secondary" href="https://gitdiagram.com/amohash/blindspot">Explore on GitDiagram <span aria-hidden="true">↗</span></a>
+      </div>
+      <ol class="pipeline" aria-label="Data flow through Blindspot">
+        <li><span class="component">Model inputs</span><strong>Predictions</strong><p>Embeddings, logits or probabilities, and labels.</p></li>
+        <li><span class="component">Python SDK</span><strong>Audit engine</strong><p>Slice discovery, independent tests, and sample selection.</p></li>
+        <li><span class="component">FastAPI + React</span><strong>Local dashboard</strong><p>Review evidence, inspect samples, and compare two runs.</p></li>
+        <li><span class="component">Exports</span><strong>Review files</strong><p>Labeling queues and shareable reports.</p></li>
+      </ol>
+      <p class="architecture-footer"><a class="text-link" href="https://github.com/amohash/blindspot/blob/main/docs/architecture.md">Architecture notes <span aria-hidden="true">↗</span></a></p>
+    </section>
+
+    <section class="getting-started" id="quickstart" aria-labelledby="quickstart-title">
+      <div class="wrap start-grid">
+        <div>
+          <h2 id="quickstart-title">Run an audit on your machine</h2>
+          <p>Try the bundled synthetic classifier on an ordinary CPU. Then use the input format guide to audit predictions from your own model.</p>
+          <a class="text-link" href="https://github.com/amohash/blindspot/blob/main/docs/formats.md">Bring your predictions <span aria-hidden="true">↗</span></a>
+        </div>
+        <div class="command">
+          <div class="command-head"><span>Terminal · macOS / Linux</span><button type="button" id="copy-commands" hidden>Copy commands</button></div>
+          <pre><code id="commands">git clone https://github.com/amohash/blindspot.git
+cd blindspot
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install ".[app]"
+blindspot dashboard --demo --home .blindspot-demo</code></pre>
+          <p>Open <a href="http://127.0.0.1:8765">127.0.0.1:8765</a> after the app starts.</p>
+          <p class="sr-only" id="copy-status" aria-live="polite"></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="faq wrap" aria-labelledby="faq-title">
+      <h2 id="faq-title">Common questions</h2>
+      <div>
+        <details><summary>Do I need to train or install a model for the demo?</summary><p>The demo generates synthetic frames and their predictions locally. After installing the Python package and its app dependencies, you can run it with a CPU and without a dataset or model weights.</p></details>
+        <details><summary>Where do my audit inputs go?</summary><p>The dashboard and run store are local. Inputs and report exports can contain original text or images, so review exported files before sharing them.</p></details>
+        <details><summary>Does a confirmed group tell me what caused the error?</summary><p>Confirmation shows that a group had elevated error on separate data. Associations such as lighting can guide an investigation. Establishing the cause takes an additional experiment.</p></details>
+      </div>
+    </section>
+  </main>
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <a class="brand" href="/" aria-label="Blindspot home"><img alt="" width="28" height="28" src="/media/mark.svg"><span>Blindspot</span></a>
+      <p>Built by <a href="https://amoghastagi.dev/">Amogh Astagi</a></p>
+      <div><a href="https://github.com/amohash/blindspot/blob/main/LICENSE">MIT license</a><a href="https://github.com/amohash/blindspot">GitHub <span aria-hidden="true">↗</span></a></div>
+    </div>
+  </footer>
+</body>
+</html>
