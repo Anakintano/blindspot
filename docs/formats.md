@@ -37,6 +37,55 @@ assert saved["pool"].labels is None
 
 For an automatic-split SDK archive pass `{"dataset": batch}` to `write_batches`. See [the minimal NumPy example](quickstart.md#3-bring-a-model). Validate your file using `read_batches` before processing if you build archives yourself. The SDK in-memory `Batch` bypasses file size limits. Memory consumption can exceed the archive's expanded size.
 
+## Import a tabular prediction CSV
+
+If you already have a CSV, start with the second block. To try it offline, this first block
+scores synthetic two-pixel images with a fixed linear model. For a fitted scikit-learn
+classifier, use `probabilities = model.predict_proba(pixels)` on held-out rows instead.
+
+```python
+import csv
+import numpy as np
+
+rng = np.random.default_rng(42)
+pixels = rng.normal(size=(400, 2))
+labels = (pixels[:, 0] - pixels[:, 1] + rng.normal(size=400) > 0).astype(int)
+p1 = 1 / (1 + np.exp(pixels[:, 1] - pixels[:, 0]))
+probabilities = np.column_stack([1 - p1, p1])  # columns follow class order [0, 1]
+
+with open("predictions.csv", "w", newline="", encoding="utf-8") as stream:
+    writer = csv.writer(stream)
+    writer.writerow(["id", "left", "right", "label", "p0", "p1"])
+    for i, row in enumerate(np.column_stack([pixels, labels, probabilities])):
+        writer.writerow([f"image-{i}", *row[:2], int(row[2]), *row[3:]])
+```
+
+Map your feature columns to `embeddings`, keep probability columns in the model's class order,
+and encode labels as indices into that order.
+
+```python
+import csv
+from pathlib import Path
+from blindspot import Batch
+from blindspot.artifacts import write_batches
+
+with open("predictions.csv", newline="", encoding="utf-8") as stream:
+    rows = list(csv.DictReader(stream))
+batch = Batch(
+    ids=[r["id"] for r in rows],
+    embeddings=[[float(r["left"]), float(r["right"])] for r in rows],
+    labels=[int(r["label"]) for r in rows],
+    probabilities=[[float(r["p0"]), float(r["p1"])] for r in rows],
+)
+write_batches("tabular.npz", {"dataset": batch})
+Path("tabular.yaml").write_text(
+    "project: examples\nrun_id: tabular-demo\ndata: tabular.npz\n", encoding="utf-8"
+)
+```
+
+Run `blindspot audit --config tabular.yaml` from the directory containing both files.
+Blindspot splits the held-out predictions for calibration, discovery and confirmation.
+
 ## Metadata
 
 Each row is a plain mapping of string keys to JSON strings, finite numbers, Booleans or null. Nested lists and objects are unsupported. The inspector renders `input` as text and supports `image` as a base64 data URL for PNG, JPEG or WebP. Use small thumbnails only. Local paths and remote URLs are never fetched for previews. Missing media leaves an ID for joining in your own application.
