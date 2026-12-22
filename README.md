@@ -84,7 +84,7 @@ The [algorithm notes](docs/algorithms.md) explain assumptions and complexity. Th
 
 - [Documentation index](docs/README.md) and [troubleshooting](docs/troubleshooting.md)
 - [Research literature](research/literature.md), [tool comparison](research/comparison.md) and [performance measurements](docs/performance.md)
-- [Contributing](CONTRIBUTING.md), [security and privacy](SECURITY.md), [roadmap](ROADMAP.md) and [release checklist](docs/release.md)
+- [Contributing](CONTRIBUTING.md), [code of conduct](CODE_OF_CONDUCT.md), [security and privacy](SECURITY.md), [roadmap](ROADMAP.md) and [release checklist](docs/release.md)
 - Project status, [verification notes](docs/final-audit.md) and [portfolio materials](portfolio/README.md)
 
-Version 0.1.0 is a local release candidate. The package is called `blindspot-audit` and imports as `blindspot`. No public package or hosted service is required. Original software is under the [MIT license](LICENSE). [Third-party notices](THIRD_PARTY.md) cover bundled dependencies and the separate terms for research data and model weights.
+Version 0.1.0 is published on GitHub from source as `blindspot-audit` and imports as `blindspot`. No PyPI package or hosted service is required. Original software is under the [MIT license](LICENSE). [Third-party notices](THIRD_PARTY.md) cover bundled dependencies and the separate terms for research data and model weights.

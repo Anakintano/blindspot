@@ -6,7 +6,7 @@
 - The Waterbirds result is conditional on the chosen corpus, encoder, labeling costs and repeated test set. The primary comparison against random passed. The incremental effect over entropy was inconclusive. Four aware and three standard mixture fits reached the original iteration cap. One aware confirmation changed under a longer cap. These runs remain in the results.
 - Probability rounding and Wilson boundary handling are corrected in code. The original records and their 17 endpoint corrections remain traceable. Binomial draws can vary with NumPy versions. The committed count archive preserves the reference intervals. Different devices can still alter embeddings, rankings and fitted parameters.
 - The app is single-user and local. The run store is unencrypted. Jobs do not survive process exit. Do not expose the server, registry or sensitive exports to other users. Input limits cannot bound peak allocation in every linear algebra backend.
-- Tested on Apple Silicon macOS with Chromium. Hosted CI and cross-platform or independent human review have not taken place. No package or repository was published. Review [terms](THIRD_PARTY.md), [security](SECURITY.md) and [limitations](docs/limitations.md) before any change of audience.
+- Tested on Apple Silicon macOS with Chromium and via GitHub Actions CI on Ubuntu Linux (Python 3.11, 3.12 and 3.14). Independent human review, Windows, CUDA and PyPI package publication have not taken place. Review [terms](THIRD_PARTY.md), [security](SECURITY.md) and [limitations](docs/limitations.md) before any change of audience.
 
 ## Earlier observations, including resolved issues
 

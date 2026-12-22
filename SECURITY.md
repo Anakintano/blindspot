@@ -29,6 +29,6 @@ To retire a workspace, stop all writers, verify any required backups, and remove
 
 ## Reporting an issue
 
-This local candidate has no public security inbox. Before external launch designate a monitored private reporting channel and enable private vulnerability reports on the repository host. For local review, prepare a minimal synthetic reproduction, package version, OS, observed effect and affected interface. Share privately with the project maintainer using an approved channel. Keep real data, credentials, absolute private paths and potentially harmful details out of public issue templates. No current security certification or support SLA is claimed.
+Report security issues privately through GitHub's [private vulnerability reporting](https://github.com/amohash/blindspot/security/advisories/new) on this repository rather than public issues. Prepare a minimal synthetic reproduction, package version, OS, observed effect and affected interface. Keep real data, credentials, absolute private paths and potentially harmful details out of public issue templates. No current security certification or support SLA is claimed.
 
 A confirmed error association cannot establish causation, safety, fairness or regulatory compliance. See [scientific limitations](docs/limitations.md).

@@ -43,7 +43,7 @@ python3.12 -m venv .venv-release
 .venv-release/bin/python -m scripts.check_docs --walkthroughs
 ```
 
-The inspector checks filenames, package source equality, license copies, metadata, entry points, wheel RECORD hashes and installed assets. Each smoke check uses an empty private working directory and isolated Python imports. The app test starts a short-lived loopback process and checks live static assets, the API, queue and report. The last command checks trusted examples from the full project tree using the installed package, its app extra and the system `curl` executable. It needs no browser. The [CI workflow](../.github/workflows/ci.yml) runs tests and build checks on pushes and pull requests if the repository owner later enables it. It has read-only repository permissions, no deployment step and no study downloads.
+The inspector checks filenames, package source equality, license copies, metadata, entry points, wheel RECORD hashes and installed assets. Each smoke check uses an empty private working directory and isolated Python imports. The app test starts a short-lived loopback process and checks live static assets, the API, queue and report. The last command checks trusted examples from the full project tree using the installed package, its app extra and the system `curl` executable. It needs no browser. The [CI workflow](../.github/workflows/ci.yml) runs tests and build checks on pushes and pull requests (`core`, `adapters` and `dashboard`). It has read-only repository permissions, no deployment step and no study downloads.
 
 ## Assemble a checkpoint
 
