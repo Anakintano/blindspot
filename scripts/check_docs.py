@@ -135,6 +135,8 @@ def walkthroughs():
                 count += 1
         console(root, "audit", "--config", "mine.yaml")
         assert json.loads(console(root, "runs", "--json"))[0]["summary"]["confirmation"] == 320
+        tabular = json.loads(console(root, "audit", "--config", "tabular.yaml", "--json"))
+        assert tabular["stage"] == "validated" and tabular["summary"]["confirmation"] > 0
         for page, report in (
             ("docs/cli.md", "study/summary.html"),
             ("docs/quickstart.md", "sensor/audit.html"),
