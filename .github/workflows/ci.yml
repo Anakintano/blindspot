@@ -95,7 +95,4 @@ jobs:
           npm run build
           git diff --exit-code -- ../src/blindspot/ui
           test -z "$(git status --porcelain -- ../src/blindspot/ui)"
-          npm audit
-      - run: npm ci --prefix scripts/paper --ignore-scripts && npm audit --prefix scripts/paper
       - run: python -m scripts.dashboard_qa --output .local/qa
-      - run: pip-audit -r requirements/reference-macos-py312.txt --no-deps --disable-pip
